@@ -4,7 +4,7 @@
 
 灵感来自 Dota 自走棋系与经典格子战棋的**机制与气质**，设定全部原创，不借用任何版权期内的专有名词与美术。
 
-- 当前版本：**v0.2.1**（新增智能体原创「招财貔貅」3D 模型 + 独立展厅）
+- 当前版本：**v0.2.2**（招财貔貅 3D 模型已接入游戏：商店可购买、可上阵、棋盘实时渲染）
 - 设计/开发文档：`game-design/游戏开发大纲.md`
 - 规则与边界：`RULES.md`
 
@@ -19,6 +19,12 @@
 - **建模规格**：low poly 卡通造型（金铜钱身、双角、大嘴、青玉双翼、卷尾、四足），**184 三角面 / 8 色调色板 / 552 顶点**；PBR 基础色 + 粗糙度双贴图；`Root → Torso → Head` 三骨骼蒙皮；`idle`（2.4 s 呼吸摆头循环）与 `attack`（0.5 s 前冲）两段骨骼动画。模型本身无背景、灯光、相机节点。
 - **可复现**：造型定义在 `tools/gen_models.py` 的 `build_shape("pixiu")` 分支，已加入 `KEYS`；运行 `.venv\Scripts\python.exe tools/gen_models.py` 可确定性重建全部 10 个模型（含貔貅）与 `manifest.json`。
 - **渲染层**：展厅 `web/pixiu.html` 复用本地 Three.js（`web/vendor/`），用 `GLTFLoader` 加载、`SkeletonUtils.clone` 复制独立骨架、`AnimationMixer` 驱动动画，无任何外部资源或 CDN。
+
+### v0.2.2：貔貅接入游戏棋盘
+
+- 貔貅已注册为正式棋子（`server/game.py` 的 `CONFIG["units"]`，key `pixiu`），归入「旧神」谱系、定位瑞兽、复用护盾技能，因此羁绊 / 配色 / 技能文案零改动即可生效。
+- 首波商店保底出现貔貅，可直接购买并拖到棋盘左侧布阵；棋盘上的棋子由 `web/scene3d.js` 按 `key` 自动加载 `models/pixiu.glb`，实时显示金色 3D 模型与待机动画。
+- 因此老师要求的「用 GLB + Three.js + 基础贴图 + 简单动画给不同棋子建模」在主游戏棋盘上直接可见，不再局限独立展厅。
 
 ---
 

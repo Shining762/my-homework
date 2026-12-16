@@ -52,6 +52,9 @@ CONFIG: Dict[str, Any] = {
          "skill": {"type": "double", "every": 3, "v": 1}},
         {"key": "faceless", "name": "无面侍者", "en": "Faceless Acolyte", "line": "abyss", "role": "刺客", "hp": 60, "atk": 14, "aps": 1.3, "range": 2,
          "skill": {"type": "assassin", "every": 0, "v": 0}},
+        # 智能体新增 · 招财貔貅：原创 3D 建模棋子（GLB + 贴图 + 骨骼动画），归入"旧神"谱系
+        {"key": "pixiu", "name": "招财貔貅", "en": "Fortune Pixiu", "line": "elder", "role": "瑞兽", "hp": 130, "atk": 11, "aps": 0.9, "range": 1,
+         "skill": {"type": "shield", "every": 4, "v": 14}},
     ],
     "waves": [
         {"lines": ["elder"], "count": 2, "power": 1.00, "star": 1, "cohesion": 1.00},
@@ -162,6 +165,9 @@ class Game:
     def roll_shop(self) -> None:
         p = self.pool()
         self.state["shop"] = [p[self.rand_int(len(p))]["key"] for _ in range(3)]
+        # 首波保底：让智能体新增的招财貔貅必现在商店，方便展示其 3D 建模
+        if self.state.get("wave") == 1 and any(u["key"] == "pixiu" for u in p):
+            self.state["shop"][0] = "pixiu"
 
     def reroll(self) -> None:
         s = self.state
