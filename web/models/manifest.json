@@ -168,5 +168,56 @@
       "idle",
       "attack"
     ]
+  },
+  {
+    "key": "qilin",
+    "file": "models/qilin.glb",
+    "verts": 480,
+    "tris": 160,
+    "bytes": 30228,
+    "palette": 7,
+    "bones": 3,
+    "textures": [
+      "baseColor",
+      "metallicRoughness"
+    ],
+    "animations": [
+      "idle",
+      "attack"
+    ]
+  },
+  {
+    "key": "phoenix",
+    "file": "models/phoenix.glb",
+    "verts": 516,
+    "tris": 172,
+    "bytes": 32196,
+    "palette": 8,
+    "bones": 3,
+    "textures": [
+      "baseColor",
+      "metallicRoughness"
+    ],
+    "animations": [
+      "idle",
+      "attack"
+    ]
+  },
+  {
+    "key": "taotie",
+    "file": "models/taotie.glb",
+    "verts": 552,
+    "tris": 184,
+    "bytes": 34048,
+    "palette": 6,
+    "bones": 3,
+    "textures": [
+      "baseColor",
+      "metallicRoughness"
+    ],
+    "animations": [
+      "idle",
+      "attack"
+    ]
   }
 ]

@@ -55,6 +55,15 @@ CONFIG: Dict[str, Any] = {
         # 智能体新增 · 招财貔貅：原创 3D 建模棋子（GLB + 贴图 + 骨骼动画），归入"旧神"谱系
         {"key": "pixiu", "name": "招财貔貅", "en": "Fortune Pixiu", "line": "elder", "role": "瑞兽", "hp": 130, "atk": 11, "aps": 0.9, "range": 1,
          "skill": {"type": "shield", "every": 4, "v": 14}},
+        # 智能体新增 · 火麒麟：独角瑞兽，旧神谱系
+        {"key": "qilin", "name": "火麒麟", "en": "Flame Qilin", "line": "elder", "role": "突进", "hp": 118, "atk": 14, "aps": 1.0, "range": 1,
+         "skill": {"type": "splash", "every": 4, "v": 9}},
+        # 智能体新增 · 朱雀：展翼火鸟，新神谱系
+        {"key": "phoenix", "name": "朱雀", "en": "Vermilion Phoenix", "line": "covenant", "role": "羽士", "hp": 88, "atk": 12, "aps": 1.0, "range": 3,
+         "skill": {"type": "heal", "every": 3, "v": 15}},
+        # 智能体新增 · 饕餮：兽面凶兽，深渊谱系
+        {"key": "taotie", "name": "饕餮", "en": "Gluttonous Taotie", "line": "abyss", "role": "吞噬", "hp": 92, "atk": 17, "aps": 1.15, "range": 1,
+         "skill": {"type": "double", "every": 3, "v": 1}},
     ],
     "waves": [
         {"lines": ["elder"], "count": 2, "power": 1.00, "star": 1, "cohesion": 1.00},
@@ -164,10 +173,14 @@ class Game:
 
     def roll_shop(self) -> None:
         p = self.pool()
+        pool_keys = {u["key"] for u in p}
         self.state["shop"] = [p[self.rand_int(len(p))]["key"] for _ in range(3)]
-        # 首波保底：让智能体新增的招财貔貅必现在商店，方便展示其 3D 建模
-        if self.state.get("wave") == 1 and any(u["key"] == "pixiu" for u in p):
-            self.state["shop"][0] = "pixiu"
+        # 首波保底：展示智能体新增的 3 个原创建模棋子，方便在同一屏看到不同棋子建模
+        # （饕餮属深渊系，首波尚未解锁，会在解锁深渊后进入随机商店）
+        if self.state.get("wave") == 1:
+            showcase = [k for k in ("pixiu", "qilin", "phoenix") if k in pool_keys]
+            for i, k in enumerate(showcase[:len(self.state["shop"])]):
+                self.state["shop"][i] = k
 
     def reroll(self) -> None:
         s = self.state

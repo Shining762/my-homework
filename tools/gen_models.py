@@ -1,4 +1,4 @@
-"""程序化生成 10 个 GLB 模型（9 棋子 + 智能体新增招财貔貅；low poly 卡通 / PBR 贴图 / 骨骼绑定 / 待机动画）。
+"""程序化生成 13 个 GLB 模型（9 棋子 + 智能体新增招财貔貅/火麒麟/朱雀凤凰/饕餮；low poly 卡通 / PBR 贴图 / 骨骼绑定 / 待机动画）。
 
 建模策略（v0.2）：
 - **low poly 卡通**：基础几何一律低分段（box 12 / cone 12 / cyl 32 / ico 20 / torus 64 三角），
@@ -243,6 +243,44 @@ def build_shape(key):
         P += [part(box, "#b8861b", pos=(.55, .32, .5), scale=(.32, .68, .32))]         # 12
         P += [part(box, "#b8861b", pos=(-.55, .32, -.5), scale=(.32, .68, .32))]       # 12
         P += [part(box, "#b8861b", pos=(.55, .32, -.5), scale=(.32, .68, .32))]        # 12
+    elif key == "qilin":  # 智能体新增 · 火麒麟：独角瑞兽 + 鬃毛 + 火焰尾 + 四足
+        P += [part(ico, "#c9563a", pos=(0, .78, 0), scale=(1.5, 1.2, 1.35))]          # 身 20
+        P += [part(ico, "#e8793f", pos=(0, 1.5, .35), scale=(.9, .9, .9))]            # 头 20
+        P += [part(cone, "#f2c14e", pos=(0, 2.08, .3), scale=(.3, .7, .3))]           # 独角 12
+        P += [part(cone, "#8f2f1f", pos=(-.5, 1.62, -.1), scale=(.35, .8, .3), rot=(0, 0, .6))]   # 鬃 12
+        P += [part(cone, "#8f2f1f", pos=(.5, 1.62, -.1), scale=(.35, .8, .3), rot=(0, 0, -.6))]    # 鬃 12
+        P += [part(cone, "#ff7a29", pos=(0, 1.2, -.95), scale=(.4, .9, .4), rot=(-.9, 0, 0))]      # 火尾 12
+        P += [part(box, "#2b2b2b", pos=(-.32, 1.62, .82), scale=(.18, .16, .1))]      # 眼 12
+        P += [part(box, "#2b2b2b", pos=(.32, 1.62, .82), scale=(.18, .16, .1))]       # 眼 12
+        P += [part(box, "#a83c26", pos=(-.55, .32, .5), scale=(.32, .68, .32))]       # 足 12
+        P += [part(box, "#a83c26", pos=(.55, .32, .5), scale=(.32, .68, .32))]        # 足 12
+        P += [part(box, "#a83c26", pos=(-.55, .32, -.5), scale=(.32, .68, .32))]      # 足 12
+        P += [part(box, "#a83c26", pos=(.55, .32, -.5), scale=(.32, .68, .32))]       # 足 12
+    elif key == "phoenix":  # 智能体新增 · 朱雀凤凰：冠羽 + 展翼 + 三尾羽 + 尖喙 + 双足
+        P += [part(ico, "#d94f3d", pos=(0, .85, 0), scale=(1.15, 1.4, 1.0))]         # 身 20
+        P += [part(ico, "#ef8b3a", pos=(0, 1.72, .2), scale=(.75, .75, .75))]        # 头 20
+        P += [part(cone, "#f5c542", pos=(0, 2.22, .15), scale=(.28, .55, .28))]      # 冠 12
+        P += [part(cone, "#ffd86b", pos=(0, 1.68, .78), scale=(.26, .5, .2), rot=(math.pi/2, 0, 0))]  # 喙 12
+        P += [part(cone, "#e8623c", pos=(-1.0, 1.35, 0), scale=(.55, 1.4, .3), rot=(0, 0, 1.15))]     # 翼 12
+        P += [part(cone, "#e8623c", pos=(1.0, 1.35, 0), scale=(.55, 1.4, .3), rot=(0, 0, -1.15))]     # 翼 12
+        P += [part(cone, "#c0392b", pos=(-.42, .75, -.85), scale=(.32, 1.1, .3), rot=(-.5, 0, .3))]   # 尾 12
+        P += [part(cone, "#f39c35", pos=(0, .8, -1.0), scale=(.32, 1.2, .3), rot=(-.5, 0, 0))]        # 尾 12
+        P += [part(cone, "#c0392b", pos=(.42, .75, -.85), scale=(.32, 1.1, .3), rot=(-.5, 0, -.3))]   # 尾 12
+        P += [part(box, "#2b2b2b", pos=(-.28, 1.8, .58), scale=(.15, .14, .1))]      # 眼 12
+        P += [part(box, "#2b2b2b", pos=(.28, 1.8, .58), scale=(.15, .14, .1))]       # 眼 12
+        P += [part(cone, "#f5c542", pos=(-.35, .18, .2), scale=(.14, .4, .14))]      # 足 12
+        P += [part(cone, "#f5c542", pos=(.35, .18, .2), scale=(.14, .4, .14))]       # 足 12
+    elif key == "taotie":  # 智能体新增 · 饕餮：兽面巨口 + 獠牙 + 四眼 + 双角
+        P += [part(ico, "#6b2f5a", pos=(0, .75, 0), scale=(1.65, 1.45, 1.45))]       # 身 20
+        P += [part(box, "#2b1224", pos=(0, .7, .85), scale=(1.4, .6, .3))]           # 巨口 12
+        for i in range(4):
+            P += [part(cone, "#f0d8c0", pos=(-.55 + i * .37, .78, 1.0), scale=(.15, .38, .15), rot=(math.pi, 0, 0))]  # 獠牙 48
+        P += [part(ico, "#e0557f", pos=(-.42, 1.2, .68), scale=(.26, .26, .26))]     # 眼 20
+        P += [part(ico, "#e0557f", pos=(.42, 1.2, .68), scale=(.26, .26, .26))]      # 眼 20
+        P += [part(ico, "#b83a6a", pos=(-.28, 1.55, .55), scale=(.18, .18, .18))]    # 眼 20
+        P += [part(ico, "#b83a6a", pos=(.28, 1.55, .55), scale=(.18, .18, .18))]     # 眼 20
+        P += [part(cone, "#8f2f5a", pos=(-.55, 1.75, -.1), scale=(.4, .85, .4), rot=(0, 0, .55))]   # 角 12
+        P += [part(cone, "#8f2f5a", pos=(.55, 1.75, -.1), scale=(.4, .85, .4), rot=(0, 0, -.55))]    # 角 12
     else:
         raise ValueError(key)
     return P
@@ -399,7 +437,8 @@ class GLB:
         return body
 
 
-KEYS = ["warden", "rime", "sapsayer", "candle", "priest", "herald", "broker", "devourer", "faceless", "pixiu"]
+KEYS = ["warden", "rime", "sapsayer", "candle", "priest", "herald", "broker", "devourer", "faceless",
+        "pixiu", "qilin", "phoenix", "taotie"]
 
 
 def main():
