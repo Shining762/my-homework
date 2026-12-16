@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>招财貔貅 · 智能体 3D 建模展厅</title>
+<script type="importmap">
+{"imports":{"three":"/static/vendor/three.module.js"}}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Microsoft YaHei", system-ui, sans-serif;
+    color: #f5e9c8; background: radial-gradient(circle at 50% 30%, #2b2416 0%, #12100b 70%);
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  }
+  header { text-align: center; padding: 22px 16px 6px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: 2px; color: #f2c94c; }
+  header p { margin: 0; font-size: 13px; color: #cbb994; }
+  #stage { width: min(92vw, 720px); height: min(60vh, 520px); margin-top: 8px; }
+  #stage canvas { width: 100%; height: 100%; display: block; cursor: grab; border-radius: 14px; }
+  #stage canvas:active { cursor: grabbing; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 16px 0 8px; }
+  button {
+    font: inherit; font-size: 14px; padding: 9px 18px; border: 1px solid #f2c94c;
+    background: rgba(242,201,76,.12); color: #f2c94c; border-radius: 8px; cursor: pointer;
+    transition: background .15s;
+  }
+  button:hover { background: rgba(242,201,76,.28); }
+  button.active { background: #f2c94c; color: #2b2416; font-weight: 600; }
+  .meta { font-size: 12px; color: #9c8c6c; margin: 6px 16px 26px; text-align: center; line-height: 1.8; }
+  .meta code { color: #4fa89a; }
+  #hint { font-size: 12px; color: #9c8c6c; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>招财貔貅</h1>
+    <p>智能体原创 3D 建模 · GLB 模型 + Three.js + 基础贴图 + 骨骼动画</p>
+  </header>
+  <div id="stage"><div id="hint" style="padding-top:40%">正在加载 3D 模型…</div></div>
+  <div class="bar">
+    <button id="btnIdle" class="active">待机动画 (idle)</button>
+    <button id="btnAttack">攻击动画 (attack)</button>
+    <button id="btnSpin">自动旋转：开</button>
+  </div>
+  <p class="meta">
+    低多边形卡通造型 · <code>184</code> 三角面 · <code>8</code> 色调色板 ·
+    PBR 基础色 + 粗糙度双贴图 · 三骨骼蒙皮 · 单文件自包含 <code>pixiu.glb</code><br>
+    按住鼠标左键拖动可旋转查看 · 由 <code>tools/gen_models.py</code> 程序化生成，可完全复现
+  </p>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from '/static/vendor/GLTFLoader.js';
+import { clone as cloneSkinned } from '/static/vendor/SkeletonUtils.js';
+
+const stage = document.getElementById('stage');
+const hint = document.getElementById('hint');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+hint.remove();
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.set(0, 1.9, 6.2);
+camera.lookAt(0, 1.05, 0);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+const key = new THREE.DirectionalLight(0xfff0cc, 2.2); key.position.set(3, 6, 4); scene.add(key);
+const fill = new THREE.DirectionalLight(0x88ccff, 0.8); fill.position.set(-4, 2, -3); scene.add(fill);
+
+// 展示底座（仅展厅使用，模型 GLB 本身不含任何背景）
+const base = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.45, 1.6, 0.12, 48),
+  new THREE.MeshStandardMaterial({ color: 0x3a3020, metalness: 0.4, roughness: 0.6 })
+);
+base.position.y = -0.06; scene.add(base);
+const rim = new THREE.Mesh(
+  new THREE.TorusGeometry(1.5, 0.035, 8, 64),
+  new THREE.MeshStandardMaterial({ color: 0xf2c94c, metalness: 0.7, roughness: 0.3 })
+);
+rim.rotation.x = Math.PI / 2; rim.position.y = 0.0; scene.add(rim);
+
+let model = null, mixer = null, actions = {}, spin = true;
+const clock = new THREE.Clock();
+
+new GLTFLoader().load('/static/models/pixiu.glb', (g) => {
+  model = cloneSkinned(g.scene);
+  model.scale.setScalar(1.05);
+  scene.add(model);
+  mixer = new THREE.AnimationMixer(model);
+  g.animations.forEach((clip) => {
+    actions[clip.name] = mixer.clipAction(clip);
+  });
+  if (actions.idle) actions.idle.play();
+}, undefined, (err) => {
+  stage.innerHTML = '<div id="hint" style="padding-top:40%">模型加载失败：' + err + '</div>';
+});
+
+function play(name) {
+  Object.values(actions).forEach((a) => a.stop());
+  const a = actions[name];
+  if (a) { a.reset().setLoop(name === 'idle' ? THREE.LoopRepeat : THREE.LoopOnce, Infinity).play(); }
+  document.getElementById('btnIdle').classList.toggle('active', name === 'idle');
+  document.getElementById('btnAttack').classList.toggle('active', name === 'attack');
+  if (name === 'attack') setTimeout(() => play('idle'), 520);
+}
+document.getElementById('btnIdle').onclick = () => play('idle');
+document.getElementById('btnAttack').onclick = () => play('attack');
+const btnSpin = document.getElementById('btnSpin');
+btnSpin.onclick = () => { spin = !spin; btnSpin.textContent = '自动旋转：' + (spin ? '开' : '关'); };
+
+// 鼠标拖动旋转
+let dragging = false, px = 0, py = 0, yaw = 0.4, pitch = 0.05;
+const cv = renderer.domElement;
+cv.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; py = e.clientY; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointerup', () => { dragging = false; });
+cv.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  yaw += (e.clientX - px) * 0.01;
+  pitch = Math.max(-0.3, Math.min(0.5, pitch + (e.clientY - py) * 0.005));
+  px = e.clientX; py = e.clientY;
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = clock.getDelta();
+  if (mixer) mixer.update(dt);
+  if (spin && !dragging) yaw += dt * 0.35;
+  if (model) { model.rotation.y = yaw; model.rotation.x = pitch; }
+  renderer.render(scene, camera);
+}
+tick();
+</script>
+</body>
+</html>

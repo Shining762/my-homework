@@ -4,9 +4,21 @@
 
 灵感来自 Dota 自走棋系与经典格子战棋的**机制与气质**，设定全部原创，不借用任何版权期内的专有名词与美术。
 
-- 当前版本：**v0.2.0**（low poly 卡通 / PBR 贴图 / 骨骼动画 GLB 版）
+- 当前版本：**v0.2.1**（新增智能体原创「招财貔貅」3D 模型 + 独立展厅）
 - 设计/开发文档：`game-design/游戏开发大纲.md`
 - 规则与边界：`RULES.md`
+
+---
+
+## 新增：智能体原创 3D 建模 · 招财貔貅（v0.2.1）
+
+> 实训作业「使用智能体做 3D 建模」成果。用智能体在本项目原有 GLB 建模工具链上新增一个**原创招财貔貅模型**，技术栈完全对齐作业要求：**GLB 模型 + Three.js + 基础贴图 + 简单动画**。
+
+- **在线展厅**：启动服务后打开 **http://127.0.0.1:8000/pixiu**（或直接访问 `/static/pixiu.html`）。页面可播放待机/攻击动画、鼠标拖动旋转、自动旋转。
+- **模型文件**：`web/models/pixiu.glb`（单文件自包含 34 KB）。
+- **建模规格**：low poly 卡通造型（金铜钱身、双角、大嘴、青玉双翼、卷尾、四足），**184 三角面 / 8 色调色板 / 552 顶点**；PBR 基础色 + 粗糙度双贴图；`Root → Torso → Head` 三骨骼蒙皮；`idle`（2.4 s 呼吸摆头循环）与 `attack`（0.5 s 前冲）两段骨骼动画。模型本身无背景、灯光、相机节点。
+- **可复现**：造型定义在 `tools/gen_models.py` 的 `build_shape("pixiu")` 分支，已加入 `KEYS`；运行 `.venv\Scripts\python.exe tools/gen_models.py` 可确定性重建全部 10 个模型（含貔貅）与 `manifest.json`。
+- **渲染层**：展厅 `web/pixiu.html` 复用本地 Three.js（`web/vendor/`），用 `GLTFLoader` 加载、`SkeletonUtils.clone` 复制独立骨架、`AnimationMixer` 驱动动画，无任何外部资源或 CDN。
 
 ---
 
@@ -191,7 +203,8 @@ zizouqi/
 │   ├── style.css    ← 样式（含可拖拽操作小窗、3D 层）
 │   ├── app.js       ← 渲染 / 拖动 / 小窗 / API / WS
 │   ├── scene3d.js   ← Three.js 3D 棋子渲染层（GLB 加载/动画/降级）
-│   ├── models/      ← 9 个 GLB 棋子模型 + manifest.json
+│   ├── pixiu.html   ← 智能体新增：招财貔貅 3D 建模展厅
+│   ├── models/      ← 10 个 GLB（9 棋子 + 貔貅）+ manifest.json
 │   └── vendor/      ← three.module.js / GLTFLoader / BufferGeometryUtils / SkeletonUtils
 ├── tools/
 │   └── gen_models.py ← 程序化生成 GLB 模型、PBR 贴图、骨架与动画（离线工具）
@@ -224,6 +237,7 @@ zizouqi/
 
 ## 版本
 
+- **v0.2.1**：智能体新增原创「招财貔貅」GLB 模型（184 三角 / PBR 双贴图 / 三骨骼 idle+attack 动画），新增独立 3D 展厅 `/pixiu` 并接入 `gen_models.py` 与 manifest。
 - **v0.2.0**：建模策略升级。9 个 GLB 重做为 low poly 卡通硬边（76–148 三角）、PBR 基础色 + 粗糙度双贴图、三骨骼蒙皮与骨骼驱动 idle/attack 动画，GLB 无任何背景节点；渲染层接入 `SkeletonUtils` 独立骨架克隆与逐实例材质；明快化调色、降低底座环视觉权重。
 - **v0.1.0**：棋子 3D 化。新增 9 个程序化 GLB 低模（顶点色 + 基础贴图 + idle/attack 动画），Three.js 渲染层叠加到棋盘，DOM 交互保持不变，WebGL 不可用时自动降级。
 - **v0.0.1**：首个可玩版本。8×8 回合制战棋、9 棋子三系羁绊、商店/升星/信仰腐化、8 波敌人、FastAPI 前后端与 WebSocket 房间预留、可拖拽操作小窗与点击直接攻击。

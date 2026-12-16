@@ -151,5 +151,22 @@
       "idle",
       "attack"
     ]
+  },
+  {
+    "key": "pixiu",
+    "file": "models/pixiu.glb",
+    "verts": 552,
+    "tris": 184,
+    "bytes": 34160,
+    "palette": 8,
+    "bones": 3,
+    "textures": [
+      "baseColor",
+      "metallicRoughness"
+    ],
+    "animations": [
+      "idle",
+      "attack"
+    ]
   }
 ]

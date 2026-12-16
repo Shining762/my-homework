@@ -99,6 +99,12 @@ def index() -> FileResponse:
     return FileResponse(str(WEB / "index.html"))
 
 
+@app.get("/pixiu")
+def pixiu() -> FileResponse:
+    """智能体新增的原创 3D 建模展厅：招财貔貅（GLB + Three.js + PBR 贴图 + 骨骼动画）。"""
+    return FileResponse(str(WEB / "pixiu.html"))
+
+
 @app.get("/health")
 def health() -> Dict[str, str]:
     return {"status": "ok", "mode": "server-authoritative"}

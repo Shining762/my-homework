@@ -1,4 +1,4 @@
-"""程序化生成 9 个棋子 GLB 模型（low poly 卡通 / PBR 贴图 / 骨骼绑定 / 待机动画）。
+"""程序化生成 10 个 GLB 模型（9 棋子 + 智能体新增招财貔貅；low poly 卡通 / PBR 贴图 / 骨骼绑定 / 待机动画）。
 
 建模策略（v0.2）：
 - **low poly 卡通**：基础几何一律低分段（box 12 / cone 12 / cyl 32 / ico 20 / torus 64 三角），
@@ -222,6 +222,27 @@ def build_shape(key):
         P += [part(box, "#d8d2e0", pos=(-.7, 1.0, .15), scale=(.12, .9, .18), rot=(0, 0, .3))]
         P += [part(box, "#d8d2e0", pos=(.7, 1.0, .15), scale=(.12, .9, .18), rot=(0, 0, -.3))]
         P += [part(ico, "#9a7fb0", pos=(0, 1.78, .35), scale=(.18, .1, .08))]
+    elif key == "pixiu":  # 智能体新增 · 招财貔貅：金铜钱身 + 角 + 大嘴 + 双翼 + 卷尾 + 四足
+        # 躯干：金色铜钱般圆浑的身体（low poly，全部低分段基础体，合计 < 200 三角）
+        P += [part(ico, "#d9a521", pos=(0, .78, 0), scale=(1.5, 1.25, 1.35))]          # 20
+        # 头与角
+        P += [part(ico, "#e8b73a", pos=(0, 1.52, .35), scale=(.92, .92, .92))]         # 20
+        P += [part(cone, "#8f5a1e", pos=(-.36, 2.05, .2), scale=(.28, .62, .28), rot=(0, 0, .45))]  # 12
+        P += [part(cone, "#8f5a1e", pos=(.36, 2.05, .2), scale=(.28, .62, .28), rot=(0, 0, -.45))]   # 12
+        # 大嘴（貔貅有口无肛、张口纳财）+ 双眼
+        P += [part(box, "#7a3f16", pos=(0, 1.34, .92), scale=(.82, .26, .34))]         # 12
+        P += [part(box, "#2b2b2b", pos=(-.32, 1.66, .82), scale=(.2, .2, .12))]        # 眼 12
+        P += [part(box, "#2b2b2b", pos=(.32, 1.66, .82), scale=(.2, .2, .12))]         # 眼 12
+        # 双翼
+        P += [part(cone, "#4fa89a", pos=(-.92, 1.18, -.12), scale=(.5, 1.0, .32), rot=(0, 0, 1.05))]  # 12
+        P += [part(cone, "#4fa89a", pos=(.92, 1.18, -.12), scale=(.5, 1.0, .32), rot=(0, 0, -1.05))]   # 12
+        # 卷尾
+        P += [part(cone, "#c8911f", pos=(0, 1.15, -.92), scale=(.34, .9, .34), rot=(-.9, 0, 0))]      # 12
+        # 四足
+        P += [part(box, "#b8861b", pos=(-.55, .32, .5), scale=(.32, .68, .32))]        # 12
+        P += [part(box, "#b8861b", pos=(.55, .32, .5), scale=(.32, .68, .32))]         # 12
+        P += [part(box, "#b8861b", pos=(-.55, .32, -.5), scale=(.32, .68, .32))]       # 12
+        P += [part(box, "#b8861b", pos=(.55, .32, -.5), scale=(.32, .68, .32))]        # 12
     else:
         raise ValueError(key)
     return P
@@ -378,7 +399,7 @@ class GLB:
         return body
 
 
-KEYS = ["warden", "rime", "sapsayer", "candle", "priest", "herald", "broker", "devourer", "faceless"]
+KEYS = ["warden", "rime", "sapsayer", "candle", "priest", "herald", "broker", "devourer", "faceless", "pixiu"]
 
 
 def main():
