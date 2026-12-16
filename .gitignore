@@ -1,0 +1,27 @@
+# PyCharm / Python
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+*.swp
+
+# 临时调试产物
+_check.js
+_c.js
+.workbuddy/tmp/state.json
+
+# 浏览器截图/日志/解包等验证副产物（验证脚本 .js/.py 仍入库）
+.workbuddy/tmp/*.png
+.workbuddy/tmp/*.log
+.workbuddy/tmp/*.html
+.workbuddy/tmp/*.tgz
+.workbuddy/tmp/package/
+# scene3d_test 只忽略 Three.js 副本，验证脚本本身入库
+.workbuddy/tmp/scene3d_test/three.module.js
+.workbuddy/tmp/scene3d_test/GLTFLoader.js
+.workbuddy/tmp/scene3d_test/BufferGeometryUtils.js
+.workbuddy/tmp/scene3d_test/SkeletonUtils.js
